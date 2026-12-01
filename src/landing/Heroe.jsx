@@ -93,7 +93,9 @@ export default function Heroe({ reducido }) {
       // bajar: el texto no compite con los muros grises y la obra "se prende".
       if (veloRef.current) veloRef.current.style.opacity = 0.55 * o;
     }
-    const tramos = [[0.13, 0.42], [0.42, 0.72]];
+    // Calzan con el video (heroe_agente): el agente en primer plano hasta ~30 %,
+    // después la torre levantándose.
+    const tramos = [[0.12, 0.3], [0.33, 0.7]];
     leyendasRef.current.forEach((el, k) => {
       if (!el) return;
       const o = etapa(p, tramos[k][0], tramos[k][1]);
@@ -128,7 +130,7 @@ export default function Heroe({ reducido }) {
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden bg-negro">
         {/* Movimiento reducido: ni video ni scrub. Se muestra la obra terminada. */}
         <picture>
-          <source media="(max-width: 860px), (orientation: portrait)" srcSet={reducido ? '/4d/heroe-final-movil.webp' : '/4d/heroe-poster-movil.webp'} />
+          <source media="(max-width: 600px), (orientation: portrait)" srcSet={reducido ? '/4d/heroe-final-movil.webp' : '/4d/heroe-poster-movil.webp'} />
           <img
             ref={posterRef}
             src={reducido ? '/4d/heroe-final.webp' : '/4d/heroe-poster.webp'}
@@ -184,8 +186,8 @@ export default function Heroe({ reducido }) {
         {/* ---- Leyendas que acompañan la subida --------------------------- */}
         <div className="sombra-texto pointer-events-none absolute inset-x-0 top-0 z-10 px-6 pt-24 sm:px-12 lg:px-16">
           {[
-            { eti: 'Ciclos de hormigonado', txt: 'Cada elemento aparece en la fecha programada, con el color de su ciclo.' },
-            { eti: 'Programa vinculado al modelo', txt: 'El desplazamiento recorre el programa de Panorámica sobre su modelo IFC.' },
+            { eti: 'El agente Syncroniza', txt: 'Presenta la obra y la recorre con su equipo, sobre el modelo real.' },
+            { eti: 'Obra gruesa en hormigón', txt: 'Cada losa y cada muro aparecen en la fecha del programa; lo recién hormigonado se ve fresco.' },
           ].map((l, k) => (
             <div
               key={l.eti}

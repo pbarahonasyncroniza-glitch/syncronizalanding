@@ -100,6 +100,8 @@ export async function salirModoCine(page, cdp) {
 export async function fijarDia(page, dia) {
   await page.evaluate((dia) => {
     const s = document.getElementById('gantt-slider');
+    // Sin programa (el 4D local sin el servidor de obras) no hay fecha que mover.
+    if (!s) return;
     s.value = String(dia);
     s.dispatchEvent(new Event('input', { bubbles: true }));
   }, dia);
@@ -154,4 +156,60 @@ export async function cajaModelos(page, filtro = null) {
 
 export async function cuadro(page, ruta, { tipo = 'png' } = {}) {
   await page.screenshot({ path: ruta, type: tipo, ...(tipo === 'jpeg' ? { quality: 95 } : {}) });
+}
+
+// El entorno del 4D (barrio, cielo, sol y sombras), por el mismo menú «Aspecto»
+// que usa una persona. Queda guardado en el perfil del estudio, no en la obra.
+// Espera a que el entorno termine de ponerse (el relieve y las calles tardan).
+export async function entorno(page, encender = true) {
+  const cambio = await page.evaluate(async (encender) => {
+    const btn = document.getElementById('btn-aspecto');
+    if (!btn) return 'sin botón';
+    btn.click();
+    await new Promise((r) => setTimeout(r, 300));
+    const caja = document.querySelector('#menu-aspecto input[data-entorno]');
+    if (!caja) return 'sin opción';
+    if (caja.disabled) { btn.click(); return 'no disponible'; }
+    const antes = caja.checked;
+    if (antes !== encender) caja.click();
+    btn.click();
+    return antes === encender ? 'ya estaba' : 'cambiado';
+  }, encender);
+  if (cambio === 'cambiado') await page.waitForTimeout(12000);
+  return cambio;
+}
+
+// Una casilla del menú «Aspecto» del 4D (por ejemplo 'data-realista', el
+// hormigón realista), igual que la marca una persona. Se guarda en el perfil
+// del estudio, no en la obra.
+export async function aspecto(page, atributo, encender = true) {
+  return page.evaluate(async ({ atributo, encender }) => {
+    const btn = document.getElementById('btn-aspecto');
+    if (!btn) return 'sin botón';
+    btn.click();
+    await new Promise((r) => setTimeout(r, 300));
+    const caja = document.querySelector(`#menu-aspecto input[${atributo}]`);
+    if (!caja) { btn.click(); return 'sin opción'; }
+    const antes = caja.checked;
+    if (antes !== encender && !caja.disabled) caja.click();
+    btn.click();
+    return antes === encender ? 'ya estaba' : 'cambiado';
+  }, { atributo, encender });
+}
+
+// «Todo para presentar» del menú Aspecto: entorno detallado, hormigón realista,
+// fierros, agua, nubes, acabado de cine y calidad de presentación de una vez.
+export async function presentarTodo(page) {
+  const r = await page.evaluate(async () => {
+    const btn = document.getElementById('btn-aspecto');
+    if (!btn) return 'sin botón';
+    btn.click();
+    await new Promise((r) => setTimeout(r, 300));
+    const b = document.querySelector('#menu-aspecto [data-presentar-todo]');
+    if (!b) { btn.click(); return 'sin opción'; }
+    b.click();
+    return 'puesto';
+  });
+  await page.waitForTimeout(15000);
+  return r;
 }
