@@ -51,6 +51,18 @@ async function apagarCanerias(page) {
     window.ctx.world.renderer.needsUpdate = true;
   }, CANERIAS);
 }
+// La hora del sol del menú Aspecto (decimal: 18.25 = 18:15). Mueve el sol y las
+// sombras; se fija una vez antes de la toma.
+async function horaDelSol(page, h) {
+  await page.evaluate(async (h) => {
+    const btn = document.getElementById('btn-aspecto');
+    btn.click();
+    await new Promise((r) => setTimeout(r, 300));
+    const r = document.querySelector('#menu-aspecto input[data-hora]');
+    if (r) { r.value = String(h); r.dispatchEvent(new Event('input', { bubbles: true })); }
+    btn.click();
+  }, h);
+}
 // Lente: el visor usa 60°, que en una toma de lejos deforma (las casas del
 // primer plano crecen y el edificio se achica). Un lente largo aplana la
 // perspectiva, como la fotografía de arquitectura.
@@ -126,6 +138,32 @@ export const AGENTE = { x: -14, z: 15 };
 const CERCA = { R: 4.6, el: 9, az: 8 };
 
 export const TOMAS = {
+  // Fondo del héroe de la landing clara (13-dic-2026, Matías: «el 4D se puede
+  // ver impresionante en máximas calidades, armemos videos de fondo»). Video
+  // a pantalla completa detrás del título, sin scroll: un dron que se acerca
+  // despacio en diagonal mientras Panorámica se levanta, con todo lo de
+  // presentar encendido. Sin agua (en esta obra arma una laguna que no existe)
+  // ni anclajes, ejes o cañerías.
+  fondo_heroe: {
+    cuadros: 450,
+    entorno: true,
+    preparar: async (page) => {
+      await apagarCanerias(page);
+      await realista(page);
+      const { aspecto } = await import('./estudio.mjs');
+      await aspecto(page, 'data-realista', true);
+      await aspecto(page, 'data-agua', false);
+      await lente(page, 32);
+      await page.waitForTimeout(5000);
+    },
+    terminar: encenderTodo,
+    en(t) {
+      const u = suave(t);
+      const mira = [CENTRO[0], lerp(6, 9, u), CENTRO[2]];
+      const dia = diaPorAvance(tramo(t, 0.04, 0.92), 60, 218, 0.25);
+      return { pos: orbita(lerp(58, 120, u), lerp(10, 15, u), lerp(172, 134, u), mira), mira, dia };
+    },
+  },
   // El héroe renovado: abre en primer plano con el agente Syncroniza, que
   // saluda sobre el terreno vacío y muestra el 4D en su tablet; la cámara sube
   // y se abre hasta el plano general mientras el edificio se levanta ciclo por
@@ -262,6 +300,74 @@ export const TOMAS = {
     en(t) {
       const mira = [CENTRO[0], 8, CENTRO[2]];
       return { pos: orbita(40 + 360 * t, 24, 125, mira), mira, dia: 178 };
+    },
+  },
+
+  // Héroe de cine (13-dic-2026, segunda vuelta). Matías sobre el primero: «la
+  // primera parte no me gusta nada» (abría con el terreno vacío bajo un cielo
+  // gris y el título tapaba la obra). Ahora: Panorámica levantada desde el
+  // primer cuadro, desde el lado de la laguna con la fachada al sol, cámara que se mece en un arco corto
+  // (va y vuelve: el bucle empalma sin salto) y la obra corrida a la derecha
+  // con el desfase focal, para que el texto viva a la izquierda sin taparla.
+  // El video publicado (13-dic) se grabó con R 138, desfase −0,16 R y nubes:
+  // Matías lo aprobó así. Los valores de abajo son la versión corregida, sin grabar.
+  heroe_cine: {
+    cuadros: 600,
+    bucle: true,
+    entorno: true,
+    preparar: async (page) => {
+      // La fecha primero: al fijarla aparecen piezas (anclajes, ejes) que
+      // realista() apaga; al revés, el primer cuadro salía con ellas.
+      const { aspecto, fijarDia } = await import('./estudio.mjs');
+      await fijarDia(page, 225);
+      await page.waitForTimeout(3000);
+      await apagarCanerias(page);
+      await realista(page);
+      await aspecto(page, 'data-realista', true);
+      await aspecto(page, 'data-agua', false);
+      // Las nubes corren en tiempo real, no por cuadro: sus sombras saltaban en
+      // el empalme del bucle y al retomar una grabación cortada. Sin nubes la luz
+      // queda fija.
+      await aspecto(page, 'data-nubes', false);
+      await horaDelSol(page, Number(process.env.HORA ?? 16));
+      await lente(page, 32);
+      await page.waitForTimeout(5000);
+    },
+    terminar: encenderTodo,
+    en(t) {
+      const o = Math.sin(2 * Math.PI * t);      // va y vuelve
+      const c = Math.cos(2 * Math.PI * t);
+      const mira = [CENTRO[0], 8, CENTRO[2]];
+      const R = 162 + 5 * c;  // de más lejos: de cerca el edificio se metía detrás del título
+      // 246°: el lado de la laguna, con la fachada al sol (el mejor cuadro de la órbita).
+      const az = Number(process.env.AZ ?? 246) + 9 * o;
+      // Sin `dia`: ya quedó en 225 en preparar(); si rodar.mjs lo vuelve a fijar
+      // en el primer cuadro, reaparecen los ejes rojos que realista() apagó.
+      return { pos: orbita(az, 15 + 1.5 * c, R, mira), mira, desfase: [-0.21 * R, 0, 0] };
+    },
+  },
+
+  // Fondo en bucle para la banda del 4D y el contacto (13-dic-2026): Panorámica
+  // terminada en modo realista, un giro completo lento. Igual que `ciclos`, el
+  // último cuadro no se graba y el video empalma sin salto.
+  orbita_final: {
+    cuadros: 600,
+    bucle: true,
+    entorno: true,
+    preparar: async (page) => {
+      await apagarCanerias(page);
+      await realista(page);
+      const { aspecto } = await import('./estudio.mjs');
+      await aspecto(page, 'data-realista', true);
+      await aspecto(page, 'data-agua', false);
+      // La laguna que se ve detrás es real (agua del mapa del barrio): queda.
+      await lente(page, 32);
+      await page.waitForTimeout(5000);
+    },
+    terminar: encenderTodo,
+    en(t) {
+      const mira = [CENTRO[0], 8, CENTRO[2]];
+      return { pos: orbita(120 + 360 * t, 17, 150, mira), mira, dia: 225 };
     },
   },
 

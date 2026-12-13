@@ -183,9 +183,9 @@ export default function Syncroniza360() {
     <section ref={seccion} id="syncroniza-360" aria-label="Syncroniza 360" className="border-t border-white/10 bg-negro">
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-12 sm:py-28">
         <div className="max-w-3xl">
-          <Revelar as="p" className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-iso-sky">Syncroniza 360</Revelar>
+          <Revelar as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-iso-sky">Syncroniza 360</Revelar>
           <Revelar as="h2" retraso={80} className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-            La obra en 360°, semana a semana.
+            Recorra la obra sin ir a la obra.
           </Revelar>
           <Revelar as="p" retraso={140} className="mt-5 max-w-2xl text-lg leading-relaxed text-white/60">
             Una foto 360 por punto de cada depto, todas las semanas. Se recorre el edificio como Street View, depto
