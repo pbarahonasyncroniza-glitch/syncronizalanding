@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { ArrowRight, Box, Bot, CalendarCheck, LineChart, MessageCircle, Rotate3d } from 'lucide-react';
 import { Aparecer, FondoVideo, Encabezado } from './piezas.jsx';
 import ObrasEn3D from './ObrasEn3D.jsx';
+import { ModoRecorrido } from './RecorridoInformes.jsx';
 
 // La suite completa (13-dic-2026, Matías: «tenemos que tener nuestros servicios
 // al completo: 4D, agente, 360, curvas… el apartado del agente era muy bueno,
@@ -101,6 +102,7 @@ export function Bandas() {
       </Banda>
       <ObraMirador />
       <ObrasEn3D />
+      <ModoRecorrido />
       <Banda color={color('agente')} fondo="#0A1222">
         <Agente />
       </Banda>

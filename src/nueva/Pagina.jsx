@@ -6,6 +6,7 @@ import {
 import { Aparecer, Encabezado, FondoVideo, Marco, Video, IR_A_CONTACTO } from './piezas.jsx';
 import Terreno from './Terreno.jsx';
 import Contacto from './Contacto.jsx';
+import { Informes } from './RecorridoInformes.jsx';
 import { MapaSuite, Bandas } from './Suite.jsx';
 
 // La landing (13-dic-2026, tercera vuelta). Matías: «hoy está horrible… fue
@@ -575,6 +576,7 @@ export default function Pagina() {
         <Bandas />
         <Roles />
         <Ademas />
+        <Informes />
         <Implementacion />
         <Preguntas />
         <Contacto />
