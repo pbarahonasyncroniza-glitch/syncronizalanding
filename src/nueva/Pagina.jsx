@@ -82,7 +82,7 @@ function Heroe() {
       >
         {/* Calidad alta (Pedro, 16-dic: «le bajó muchísimo la calidad»): 1920 a ~4,5 Mbps en
             computador; en el celular, AV1 donde se puede (la mitad de peso) y H.264 si no. */}
-        <source media="(max-width: 767px)" src="/4d/heroe-recorrido-movil-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' />
+        <source media="(max-width: 767px)" src="/4d/heroe-recorrido-movil-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"' />
         <source media="(max-width: 767px)" src="/4d/heroe-recorrido-movil.mp4" type="video/mp4" />
         <source src="/4d/heroe-recorrido.mp4" type="video/mp4" />
       </video>
