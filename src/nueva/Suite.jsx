@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { ArrowRight, Box, Bot, CalendarCheck, LineChart, MessageCircle, Rotate3d } from 'lucide-react';
-import { Aparecer, Encabezado } from './piezas.jsx';
+import { Aparecer, FondoVideo, Encabezado } from './piezas.jsx';
 
 // La suite completa (13-dic-2026, Matías: «tenemos que tener nuestros servicios
 // al completo: 4D, agente, 360, curvas… el apartado del agente era muy bueno,
@@ -10,7 +10,7 @@ import { Aparecer, Encabezado } from './piezas.jsx';
 const SERVICIOS = [
   { id: 'plataforma', nombre: 'Control de obra', texto: 'Curva S, valor ganado, costos con iConstruye, hormigón y terminaciones.', icono: LineChart, color: '#2563EB' },
   { id: 'herramientas', nombre: 'Syncroniza 4D', texto: 'Modelo de Revit y programa de MS Project vinculados, semana a semana.', icono: Box, color: '#F97316' },
-  { id: 'last-planner-demo', nombre: 'Last Planner', texto: 'Restricciones, compromisos y PPC de la semana, con sus causas.', icono: CalendarCheck, color: '#16A34A' },
+  { id: 'last-planner-demo', ancla: 'herramientas', nombre: 'Last Planner', texto: 'Restricciones, compromisos y PPC de la semana, con sus causas.', icono: CalendarCheck, color: '#16A34A' },
   { id: 'agente', nombre: 'Agente Syncroniza', texto: 'Responde, presenta el 4D y envía el informe semanal.', icono: Bot, color: '#0EA5E9' },
   { id: 'syncroniza-360', nombre: 'Recorrido 360°', texto: 'La obra como Street View, con máquina del tiempo por semana.', icono: Rotate3d, color: '#7C3AED' },
   { id: 'terreno', nombre: 'Terreno por WhatsApp', texto: 'Fotos, audios y guías que alimentan el avance real.', icono: MessageCircle, color: '#0D9488' },
@@ -24,10 +24,10 @@ export function MapaSuite() {
         a los costos y al valor ganado de cada corte semanal, sin consolidar planillas.
       </Encabezado>
       <ul className="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-        {SERVICIOS.map(({ id, nombre, texto, icono: Icono, color }, i) => (
+        {SERVICIOS.map(({ id, ancla, nombre, texto, icono: Icono, color }, i) => (
           <Aparecer as="li" key={id} retraso={(i % 3) * 70}>
             <a
-              href={`#${id}`}
+              href={`#${ancla ?? id}`}
               className="group relative flex h-full flex-row gap-4 overflow-hidden rounded-2xl border border-linea bg-white p-4 transition-all sm:flex-col sm:gap-0 sm:p-6 duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(16,24,40,0.3)]"
               style={{ '--c': color }}
             >
@@ -57,7 +57,6 @@ export function MapaSuite() {
 // Las secciones interactivas vienen de la versión oscura (src/landing) y se
 // bajan aparte: three.js y las demos no pesan en la carga del héroe.
 const Herramientas4D = lazy(() => import('../landing/Herramientas4D.jsx'));
-const PruebaLastPlanner = lazy(() => import('../landing/PruebaLastPlanner.jsx'));
 const Agente = lazy(() => import('../landing/Agente.jsx'));
 const Syncroniza360 = lazy(() => import('../landing/Syncroniza360.jsx'));
 
@@ -78,15 +77,28 @@ function Banda({ color, fondo, children }) {
 
 const color = (id) => SERVICIOS.find((s) => s.id === id).color;
 
+// 16-dic-2026 (Pedro): sale la demo de Last Planner («Lean en serio») y en su
+// lugar va una obra en video: Mirador de Tobalaba.
+function ObraMirador() {
+  return (
+    <section id="obras" aria-labelledby="mirador-titulo" className="relative flex min-h-[78svh] items-end overflow-hidden bg-[#0B1220] text-white">
+      <FondoVideo src="/4d/heroe-mirador.mp4" srcMovil="/4d/heroe-mirador-movil.mp4" poster="/4d/heroe-mirador-inicio.webp" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-[#0B1220]/30 to-transparent" />
+      <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20">
+        <p className="text-sm font-semibold uppercase tracking-[0.08em] text-white/70">Obras en Syncroniza</p>
+        <h2 id="mirador-titulo" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">Mirador de Tobalaba</h2>
+      </div>
+    </section>
+  );
+}
+
 export function Bandas() {
   return (
     <>
       <Banda color={color('herramientas')} fondo="#0E1117">
         <Herramientas4D />
       </Banda>
-      <Banda color={color('last-planner-demo')} fondo="#0B1410">
-        <PruebaLastPlanner />
-      </Banda>
+      <ObraMirador />
       <Banda color={color('agente')} fondo="#0A1222">
         <Agente />
       </Banda>
