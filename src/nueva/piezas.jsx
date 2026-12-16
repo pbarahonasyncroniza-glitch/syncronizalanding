@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 
 // Piezas comunes de la landing clara (13-dic-2026).
 
@@ -67,9 +67,10 @@ export function Marco({ direccion = 'syncronizaco.cl', oscuro = false, children,
 
 // Video en bucle, sin sonido, que corre solo mientras está en pantalla y se
 // puede pausar. Con «reducir movimiento» queda en el póster.
-export function Video({ src, poster, etiqueta, ancho = 1280, alto = 720 }) {
+export function Video({ src, poster, etiqueta, ancho = 1280, alto = 720, audio = false }) {
   const ref = useRef(null);
   const [corriendo, setCorriendo] = useState(false);
+  const [sonido, setSonido] = useState(false);
   const pausadoRef = useRef(false);
 
   useEffect(() => {
@@ -91,8 +92,36 @@ export function Video({ src, poster, etiqueta, ancho = 1280, alto = 720 }) {
     else { pausadoRef.current = true; v.pause(); setCorriendo(false); }
   };
 
+  // Con narración (los tutoriales): el sonido se activa a pedido y el video
+  // parte desde el comienzo, para que se escuche completo (16-dic-2026).
+  const alternarSonido = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.muted) {
+      v.muted = false;
+      v.currentTime = 0;
+      pausadoRef.current = false;
+      v.play().then(() => setCorriendo(true)).catch(() => {});
+      setSonido(true);
+    } else {
+      v.muted = true;
+      setSonido(false);
+    }
+  };
+
   return (
     <div className="group relative">
+      {audio && (
+        <button
+          type="button"
+          onClick={alternarSonido}
+          aria-pressed={sonido}
+          className="absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-full bg-tinta/75 px-3.5 py-2 text-[13px] font-semibold text-white backdrop-blur transition-colors hover:bg-tinta"
+        >
+          {sonido ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
+          {sonido ? 'Silenciar' : 'Activar sonido'}
+        </button>
+      )}
       <video key={src} ref={ref} muted loop playsInline preload="none" poster={poster} width={ancho} height={alto} aria-label={etiqueta} className="block h-auto w-full">
         <source src={src} type="video/mp4" />
       </video>

@@ -105,7 +105,7 @@ export function Documentacion() {
         </div>
         {/* El tutorial de Documentación (DOC-01), con los nombres del equipo difuminados. */}
         <Aparecer retraso={120} className="lg:col-span-7">
-          <Video src="/tutoriales/DOC-01.mp4" poster="/tutoriales/DOC-01.webp" etiqueta="Tutorial de Documentación en Syncroniza" />
+          <Video src="/tutoriales/DOC-01.mp4" poster="/tutoriales/DOC-01.webp" etiqueta="Tutorial de Documentación en Syncroniza" audio />
         </Aparecer>
       </div>
     </section>
