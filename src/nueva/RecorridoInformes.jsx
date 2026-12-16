@@ -87,7 +87,7 @@ const DOCUMENTOS = [
 export function Documentacion() {
   return (
     <section id="documentacion" aria-labelledby="documentacion-titulo" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
-      <div className="grid gap-10 lg:grid-cols-12">
+      <div className="grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Aparecer as="p" className="sobretitulo">Documentación</Aparecer>
           <Aparecer as="h2" id="documentacion-titulo" retraso={60} className="titulo-seccion mt-3">Repositorio documental de la obra.</Aparecer>
@@ -95,13 +95,17 @@ export function Documentacion() {
             Planos, contratos, especificaciones y fotografías en un solo lugar, disponibles para todas las
             personas con acceso a la obra, desde la plataforma y desde el modelo 4D.
           </Aparecer>
+          <Aparecer as="ul" retraso={180} className="mt-8 space-y-3">
+            {DOCUMENTOS.map((t) => (
+              <li key={t} className="flex gap-3 text-[15px] leading-relaxed text-tinta-2">
+                <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-marca" aria-hidden="true" />{t}
+              </li>
+            ))}
+          </Aparecer>
         </div>
-        <Aparecer as="ul" retraso={180} className="space-y-4 lg:col-span-7 lg:pt-10">
-          {DOCUMENTOS.map((t) => (
-            <li key={t} className="flex gap-3 text-[16px] leading-relaxed text-tinta-2">
-              <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-marca" aria-hidden="true" />{t}
-            </li>
-          ))}
+        {/* El tutorial de Documentación (DOC-01), con los nombres del equipo difuminados. */}
+        <Aparecer retraso={120} className="lg:col-span-7">
+          <Video src="/tutoriales/DOC-01.mp4" poster="/tutoriales/DOC-01.webp" etiqueta="Tutorial de Documentación en Syncroniza" />
         </Aparecer>
       </div>
     </section>
