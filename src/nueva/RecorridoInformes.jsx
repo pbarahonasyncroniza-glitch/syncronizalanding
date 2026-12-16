@@ -46,7 +46,7 @@ export function Informes() {
     <section id="informes" aria-labelledby="informes-titulo" className="border-y border-linea bg-niebla">
       <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
         <Aparecer as="p" className="sobretitulo">Informes</Aparecer>
-        <Aparecer as="h2" id="informes-titulo" retraso={60} className="titulo-seccion mt-3">El informe de la semana llega solo por WhatsApp.</Aparecer>
+        <Aparecer as="h2" id="informes-titulo" retraso={60} className="titulo-seccion mt-3">Informes semanales automatizados.</Aparecer>
         <div className="mt-12 grid gap-10 lg:grid-cols-12">
           <Aparecer retraso={120} className="lg:col-span-8">
             <div className="overflow-hidden rounded-2xl border border-linea bg-white shadow-sm">

@@ -197,7 +197,7 @@ function ControlDeObra() {
         <Bloque
           id="plataforma"
           sobretitulo="Valor ganado"
-          titulo="Sepa cada semana si la obra gana o pierde plata."
+          titulo="Control de costo y plazo con valor ganado."
           bajada="El valor ganado se construye con el avance que reporta terreno en cada corte semanal, no con porcentajes a ojo. Valor planificado, valor ganado y costo real sobre el mismo eje: el desvío aparece semanas antes del cierre."
           puntos={[
             'Curva S, SPI, CPI y atraso en días, calculados desde el programa de la obra.',
