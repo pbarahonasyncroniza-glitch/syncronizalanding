@@ -40,7 +40,7 @@ function Nav() {
           <span className={`text-[17px] font-semibold tracking-tight transition-colors ${abajo ? 'text-tinta' : 'text-white'}`}>Syncroniza</span>
         </a>
         <ul className="hidden items-center gap-6 text-[15px] lg:flex">
-          {[['#plataforma', 'Control de obra'], ['#herramientas', '4D'], ['#agente', 'Agente'], ['#syncroniza-360', '360°'], ['#implementacion', 'Implementación']].map(([h, t]) => (
+          {[['#plataforma', 'Control de obra'], ['#herramientas', '4D'], ['#agente', 'Agente'], ['#recorrido', '360°'], ['#implementacion', 'Implementación']].map(([h, t]) => (
             <li key={h}><a className={`transition-colors ${enlace}`} href={h}>{t}</a></li>
           ))}
         </ul>
@@ -524,7 +524,7 @@ function Pie() {
         <nav aria-label="Pie" className="flex flex-wrap gap-x-6 gap-y-2 sm:ml-8">
           <a className="hover:text-tinta" href="#producto">Producto</a>
           <a className="hover:text-tinta" href="/tutoriales">Tutoriales</a>
-          <a className="hover:text-tinta" href="#syncroniza-360">Recorrido 360°</a>
+          <a className="hover:text-tinta" href="#recorrido">Recorrido 360°</a>
           <a className="inline-flex items-center gap-1.5 hover:text-tinta" href="mailto:contacto@syncroniza.cl"><Mail size={15} aria-hidden="true" />contacto@syncroniza.cl</a>
           <a className="inline-flex items-center gap-1.5 hover:text-tinta" href="tel:+56975114550"><Phone size={15} aria-hidden="true" />+56 9 7511 4550</a>
         </nav>

@@ -14,7 +14,7 @@ const SERVICIOS = [
   { id: 'herramientas', nombre: 'Syncroniza 4D', texto: 'Modelo de Revit y programa de MS Project vinculados, semana a semana.', icono: Box, color: '#F97316' },
   { id: 'last-planner-demo', ancla: 'herramientas', nombre: 'Last Planner', texto: 'Restricciones, compromisos y PPC de la semana, con sus causas.', icono: CalendarCheck, color: '#16A34A' },
   { id: 'agente', nombre: 'Agente Syncroniza', texto: 'Responde, presenta el 4D y envía el informe semanal.', icono: Bot, color: '#0EA5E9' },
-  { id: 'syncroniza-360', nombre: 'Recorrido 360°', texto: 'La obra como Street View, con máquina del tiempo por semana.', icono: Rotate3d, color: '#7C3AED' },
+  { id: 'syncroniza-360', ancla: 'recorrido', nombre: 'Recorrido 360°', texto: 'La obra como Street View, con máquina del tiempo por semana.', icono: Rotate3d, color: '#7C3AED' },
   { id: 'terreno', nombre: 'Terreno por WhatsApp', texto: 'Fotos, audios y guías que alimentan el avance real.', icono: MessageCircle, color: '#0D9488' },
 ];
 
@@ -60,7 +60,6 @@ export function MapaSuite() {
 // bajan aparte: three.js y las demos no pesan en la carga del héroe.
 const Herramientas4D = lazy(() => import('../landing/Herramientas4D.jsx'));
 const Agente = lazy(() => import('../landing/Agente.jsx'));
-const Syncroniza360 = lazy(() => import('../landing/Syncroniza360.jsx'));
 
 // Banda oscura teñida con el color del servicio: un halo arriba y una línea
 // fina de color en el borde. Las secciones de adentro pierden su fondo negro
@@ -105,9 +104,6 @@ export function Bandas() {
       <ModoRecorrido />
       <Banda color={color('agente')} fondo="#0A1222">
         <Agente />
-      </Banda>
-      <Banda color={color('syncroniza-360')} fondo="#100D1F">
-        <Syncroniza360 />
       </Banda>
     </>
   );
