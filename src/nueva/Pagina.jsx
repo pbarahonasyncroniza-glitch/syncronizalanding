@@ -543,7 +543,7 @@ function Giro4D() {
       <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20">
         <Aparecer as="p" className="text-sm font-semibold uppercase tracking-[0.08em] text-white/70">Syncroniza 4D</Aparecer>
         <Aparecer as="h2" id="giro-titulo" retraso={60} className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.1]">
-          Vea su obra terminada antes de empezarla.
+          Los 4 frentes de tu obra en una plataforma.
         </Aparecer>
         <Aparecer as="p" retraso={120} className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
           El programa de MS Project y los modelos de Revit en un solo visor. Semana a semana se ve qué
