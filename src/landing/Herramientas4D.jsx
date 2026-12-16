@@ -10,23 +10,23 @@ import VideoBucle from './VideoBucle.jsx';
 const HERRAMIENTAS = [
   {
     id: 'hormigon-4d', video: 'hormigon', pestaña: 'Curva S de hormigón',
-    titulo: 'Hormigón programado versus colocado.',
-    texto: 'Volumen semanal del modelo frente a las guías de despacho validadas, con control de límite semanal y desglose por ciclo y día.',
+    titulo: 'Cuánto hormigón se programó y cuánto llegó.',
+    texto: 'Los m³ del modelo para cada semana frente a las guías de despacho validadas, por ciclo y por día. Las diferencias se ven en la semana, no a fin de mes.',
   },
   {
     id: 'last-planner-4d', video: 'last-planner', pestaña: 'Last Planner',
-    titulo: 'Planificación semanal sobre el modelo.',
-    texto: 'Frentes asignados por día, con cubicación automática de hormigón, moldaje y fierro para la reunión semanal.',
+    titulo: 'La semana se arma sobre el modelo.',
+    texto: 'Cada frente se pinta por día y el 4D calcula al instante el hormigón, el moldaje y el fierro. Con eso se pide el hormigón y se llega preparado a la reunión semanal.',
   },
   {
     id: 'observaciones-4d', video: 'observaciones', pestaña: 'Observaciones',
-    titulo: 'De la observación a la restricción.',
-    texto: 'Registro georreferenciado en el modelo, con fotografías y responsable, convertible en restricción del Last Planner.',
+    titulo: 'Un problema en terreno, marcado donde ocurre.',
+    texto: 'La observación queda en el elemento del modelo, con foto y responsable, y con un clic pasa a ser una restricción del Last Planner.',
   },
   {
     id: 'cubicacion-4d', video: 'cubicacion', pestaña: 'Cubicación',
-    titulo: 'Cubicación por selección.',
-    texto: 'Selección por área sobre el modelo, con totales de hormigón, moldaje y fierro por categoría de elemento.',
+    titulo: 'Cubicar es seleccionar.',
+    texto: 'Se marca un área del modelo y aparecen el hormigón, el moldaje y el fierro, separados por tipo de elemento.',
   },
 ];
 
@@ -36,12 +36,13 @@ export default function Herramientas4D() {
   return (
     <section id="herramientas" aria-label="Herramientas de Syncroniza 4D" className="border-t border-white/10 bg-negro">
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-12 sm:py-28">
-        <Revelar as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-iso-sky">Syncroniza 4D · Obra Panorámica</Revelar>
+        <Revelar as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-iso-sky">Syncroniza 4D</Revelar>
         <Revelar as="h2" retraso={80} className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-          El programa, construido antes en el modelo.
+          El 4D que se usa en la reunión semanal.
         </Revelar>
         <Revelar as="p" retraso={140} className="mt-5 max-w-2xl text-lg leading-relaxed text-white/60">
-          Registros del visor con el programa, el modelo y los datos de Panorámica.
+          No es una maqueta para la presentación: con él se planifica la semana, se cubica y se
+          controla el hormigón. Las grabaciones son de una obra en ejecución.
         </Revelar>
 
         <div role="tablist" aria-label="Herramientas del 4D" className="sin-barra -mx-5 mt-10 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0">

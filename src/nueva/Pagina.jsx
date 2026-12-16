@@ -21,13 +21,6 @@ import { MapaSuite, Bandas } from './Suite.jsx';
 //   las personas anónimas («Obra Demo») salvo Panorámica, que Inspira autorizó.
 // - Usted, español neutro, sin emojis (íconos Lucide).
 
-const PANORAMICA = [
-  { n: '1.767', t: 'tareas del programa (MS Project)' },
-  { n: '3.338', t: 'elementos IFC vinculados' },
-  { n: '9', t: 'modelos federados' },
-  { n: '84', t: 'semanas de programa' },
-];
-
 // La barra va transparente sobre el video del héroe y se vuelve blanca al bajar.
 function Nav() {
   const [abajo, setAbajo] = useState(false);
@@ -158,9 +151,12 @@ function PorQue() {
             pone el avance, el valor ganado y los costos sobre la mesa cada semana, con datos de terreno,
             para decidir a tiempo.
           </Aparecer>
-          <Aparecer retraso={180} className="mt-8 flex items-center gap-4 rounded-xl border border-linea bg-niebla px-5 py-4">
-            <span className="whitespace-nowrap text-3xl font-semibold tabular-nums text-[#15803D]">−12 %</span>
-            <span className="text-[15px] font-medium leading-snug text-tinta-2">promedio en sobrecostos de hormigón</span>
+          <Aparecer retraso={180} className="mt-8 rounded-xl border border-linea bg-niebla px-5 py-5">
+            <p className="text-[15px] font-semibold text-tinta">Véalo con una obra real, en 30 minutos.</p>
+            <p className="mt-1 text-[15px] leading-snug text-tinta-3">Avance, costos, reunión semanal y modelo 4D de una obra en ejecución.</p>
+            <a href={IR_A_CONTACTO} className="mt-4 inline-flex items-center gap-2 text-[15px] font-semibold text-marca hover:underline underline-offset-4">
+              Solicitar demostración <ArrowRight size={16} aria-hidden="true" />
+            </a>
           </Aparecer>
         </div>
         <Aparecer retraso={120} className="lg:col-span-7">
@@ -204,7 +200,7 @@ const PROCESO = [
   {
     n: '01', proceso: 'Planificar', metodo: 'BIM 4D',
     texto: 'El programa de MS Project y los modelos IFC se vinculan en el 4D. El visor propone los vínculos por ciclo de hormigonado y la obra se construye primero en el modelo.',
-    dato: 'Panorámica: 3.338 elementos en 195 partidas',
+    dato: 'Vínculos propuestos por ciclo de hormigonado',
   },
   {
     n: '02', proceso: 'Ejecutar', metodo: 'Terreno por WhatsApp',
@@ -260,20 +256,12 @@ function Proceso() {
 function EnObra() {
   return (
     <section aria-label="En obra hoy" className="border-y border-linea bg-niebla">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-12">
-        <Aparecer className="lg:col-span-4">
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+        <Aparecer className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
           <p className="text-sm font-semibold text-tinta-3">En obra hoy</p>
-          <img src="/logo-inspira.png" alt="Constructora Inspira" width={900} height={212} className="mt-3 h-8 w-auto" />
-          <p className="mt-3 text-[15px] text-tinta-3">Obra Panorámica, en uso diario en Syncroniza.</p>
+          <img src="/logo-inspira.png" alt="Constructora Inspira" width={900} height={212} className="h-8 w-auto" />
+          <p className="text-[15px] text-tinta-3">Obra Panorámica, en uso diario en Syncroniza.</p>
         </Aparecer>
-        <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:col-span-8">
-          {PANORAMICA.map((d, i) => (
-            <Aparecer key={d.t} retraso={i * 60}>
-              <dd className="text-3xl font-semibold tabular-nums tracking-tight text-tinta">{d.n}</dd>
-              <dt className="mt-1 text-sm text-tinta-3">{d.t}</dt>
-            </Aparecer>
-          ))}
-        </dl>
       </div>
     </section>
   );
@@ -455,7 +443,7 @@ function Ademas() {
 
 const PASOS = [
   { titulo: 'Se carga lo que ya existe', texto: 'El IFC exportado desde Revit y el XML de MS Project vigentes. Sin remodelar ni reprogramar.' },
-  { titulo: 'Se vinculan modelo y programa', texto: 'El visor detecta los ciclos de hormigonado y propone los vínculos. En Panorámica: 3.338 elementos en 195 partidas.' },
+  { titulo: 'Se vinculan modelo y programa', texto: 'El visor detecta los ciclos de hormigonado y propone los vínculos entre el modelo y el programa.' },
   { titulo: 'El terreno reporta por WhatsApp', texto: 'Fotos, audios y guías alimentan el avance real, la Curva S y el informe semanal desde la primera semana.' },
 ];
 
@@ -464,9 +452,9 @@ function Implementacion() {
     <section id="implementacion" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
       <div className="grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <Encabezado sobretitulo="Implementación" titulo="Operando en días, no en meses.">
-            Se parte con una obra y con los módulos que más le importan. El equipo de terreno no
-            instala nada: sigue usando WhatsApp.
+          <Encabezado sobretitulo="Implementación" titulo="Se parte con una obra.">
+            Con los módulos que más le importan. El equipo de terreno no instala nada: sigue usando
+            WhatsApp.
           </Encabezado>
           <Aparecer as="ul" retraso={160} className="mt-8 space-y-3">
             {['Piloto acotado a una obra.', 'Implementación por módulo.'].map((t) => (
@@ -553,12 +541,13 @@ function Giro4D() {
       <FondoVideo src="/4d/orbita-final.mp4" srcMovil="/4d/orbita-final-movil.mp4" poster="/4d/orbita-final-final.webp" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-[#0B1220]/35 to-transparent" />
       <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20">
-        <Aparecer as="p" className="text-sm font-semibold uppercase tracking-[0.08em] text-white/70">BIM 4D · Obra Panorámica</Aparecer>
+        <Aparecer as="p" className="text-sm font-semibold uppercase tracking-[0.08em] text-white/70">Syncroniza 4D</Aparecer>
         <Aparecer as="h2" id="giro-titulo" retraso={60} className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.1]">
-          Cada pieza del edificio, ligada a su fecha.
+          Vea su obra terminada antes de empezarla.
         </Aparecer>
         <Aparecer as="p" retraso={120} className="mt-5 max-w-xl text-lg leading-relaxed text-white/80">
-          3.338 elementos IFC de 9 modelos, vinculados a las 1.767 tareas del programa de la obra.
+          El programa de MS Project y los modelos de Revit en un solo visor. Semana a semana se ve qué
+          se construye, qué va atrasado y qué viene, desde el navegador y sin instalar nada.
         </Aparecer>
         <Aparecer retraso={180} className="mt-8">
           <a href="#herramientas" className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 py-3 text-[15px] font-medium backdrop-blur transition-colors hover:bg-white/20">
