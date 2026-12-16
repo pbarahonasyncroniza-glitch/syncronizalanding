@@ -78,17 +78,22 @@ function Banda({ color, fondo, children }) {
 
 const color = (id) => SERVICIOS.find((s) => s.id === id).color;
 
-export function Bandas() {
+// La portada corta (16-dic-2026, Pedro: «es muy larga… lo mejorcito es mostrar
+// los modelos en acción, el agente, el 360»): cada pieza se pone sola.
+export function BandaHerramientas() {
   return (
-    <>
-      <Banda color={color('herramientas')} fondo="#0E1117">
-        <Herramientas4D />
-      </Banda>
-      <ObrasEn3D />
-      <ModoRecorrido />
-      <Banda color={color('agente')} fondo="#0A1222">
-        <Agente />
-      </Banda>
-    </>
+    <Banda color={color('herramientas')} fondo="#0E1117">
+      <Herramientas4D />
+    </Banda>
   );
 }
+
+export function BandaAgente() {
+  return (
+    <Banda color={color('agente')} fondo="#0A1222">
+      <Agente />
+    </Banda>
+  );
+}
+
+export { ObrasEn3D, ModoRecorrido };
