@@ -73,3 +73,37 @@ export function Informes() {
     </section>
   );
 }
+
+// Documentación de la obra (16-dic-2026, Pedro: «mencionar que tenemos un apartado
+// cloud para que pongan archivos en común»). Es la pantalla Documentación del MVP,
+// la misma que se abre desde el 4D.
+const DOCUMENTOS = [
+  'Carpetas por obra, con permisos por carpeta para cada persona del equipo.',
+  'Búsqueda por nombre y por contenido de los archivos.',
+  'Vista previa de planos, fotografías y documentos sin descargarlos.',
+  'Historial de versiones de cada archivo.',
+];
+
+export function Documentacion() {
+  return (
+    <section id="documentacion" aria-labelledby="documentacion-titulo" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Aparecer as="p" className="sobretitulo">Documentación</Aparecer>
+          <Aparecer as="h2" id="documentacion-titulo" retraso={60} className="titulo-seccion mt-3">Repositorio documental de la obra.</Aparecer>
+          <Aparecer as="p" retraso={120} className="bajada mt-5">
+            Planos, contratos, especificaciones y fotografías en un solo lugar, disponibles para todas las
+            personas con acceso a la obra, desde la plataforma y desde el modelo 4D.
+          </Aparecer>
+        </div>
+        <Aparecer as="ul" retraso={180} className="space-y-4 lg:col-span-7 lg:pt-10">
+          {DOCUMENTOS.map((t) => (
+            <li key={t} className="flex gap-3 text-[16px] leading-relaxed text-tinta-2">
+              <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-marca" aria-hidden="true" />{t}
+            </li>
+          ))}
+        </Aparecer>
+      </div>
+    </section>
+  );
+}

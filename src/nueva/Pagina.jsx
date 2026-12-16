@@ -3,7 +3,7 @@ import { ArrowRight, Check, ChevronDown, Mail, Phone } from 'lucide-react';
 import { Aparecer, Encabezado, Marco, Video, IR_A_CONTACTO } from './piezas.jsx';
 import Terreno from './Terreno.jsx';
 import Contacto from './Contacto.jsx';
-import { Informes } from './RecorridoInformes.jsx';
+import { Documentacion, Informes } from './RecorridoInformes.jsx';
 import { BandaAgente, BandaHerramientas, ModoRecorrido, ObrasEn3D } from './Suite.jsx';
 
 // La landing (13-dic-2026, tercera vuelta). Matías: «hoy está horrible… fue
@@ -292,6 +292,7 @@ export default function Pagina() {
         <BandaHerramientas />
         <ControlDeObra />
         <Informes />
+        <Documentacion />
         <Preguntas />
         <EnObra />
         <Contacto />
