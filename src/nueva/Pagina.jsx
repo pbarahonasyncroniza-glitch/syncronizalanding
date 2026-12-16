@@ -100,17 +100,14 @@ function Heroe() {
 
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-14 pt-32 sm:px-8 md:pb-24">
         <div className="max-w-[34rem]">
-          <Aparecer as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-white/60">
-            Valor ganado · Last Planner System · BIM 4D
-          </Aparecer>
-          <Aparecer as="h1" retraso={80} className="mt-5 text-[2.7rem] font-semibold leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-[4.6rem]">
+          <Aparecer as="h1" retraso={80} className="text-[2.7rem] font-semibold leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-[4.6rem]">
             Digitalizamos la obra,
             <span className="block text-white/55">de terreno a gerencia.</span>
           </Aparecer>
           <Aparecer as="p" retraso={160} className="mt-7 text-lg leading-relaxed text-white/75">
-            El terreno reporta por WhatsApp. Syncroniza lo convierte en avance por elemento del modelo
-            4D, valor ganado con SPI y CPI, compromisos Last Planner y costos con iConstruye. Gerencia
-            ve el estado real de cada obra, cada semana, sin consolidar planillas.
+            El terreno reporta por WhatsApp. Syncroniza lo convierte en avance sobre el modelo 4D,
+            plazo y costo comparados con lo programado, compromisos de la semana y costos con
+            iConstruye. La gerencia ve el estado real de cada obra cada semana, sin consolidar planillas.
           </Aparecer>
           <Aparecer retraso={240} className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a href={IR_A_CONTACTO} className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-[15px] font-semibold text-tinta transition-colors hover:bg-white/90">
@@ -137,7 +134,7 @@ const CAMBIO = [
   ['Costos', 'Facturas de iConstruye digitadas en otra planilla.', 'Facturas y órdenes de compra imputadas a su centro de costo.'],
   ['Semana de obra', 'Compromisos de palabra, sin seguimiento.', 'Last Planner: responsable, fecha, PPC y causas de no cumplimiento.'],
   ['Terreno', 'Fotos y guías perdidas en chats.', 'Cada foto y cada guía en su elemento y su piso.'],
-  ['Gerencia', 'Informes armados a mano para el comité.', 'El estado de cada obra, el mismo día, en el celular.'],
+  ['Gerencia', 'Informes armados a mano para el comité.', 'El estado de cada obra en el celular, cada semana.'],
 ];
 
 const DIFERENCIAS = [
@@ -157,7 +154,7 @@ function PorQue() {
             Deje de enterarse al cierre de mes.
           </Aparecer>
           <Aparecer as="p" retraso={120} className="bajada mt-5">
-            La mayoría de las obras sabe que perdió plata cuando ya no hay nada que hacer. Syncroniza
+            Muchas obras se enteran de que perdieron plata cuando ya no hay nada que hacer. Syncroniza
             pone el avance, el valor ganado y los costos sobre la mesa cada semana, con datos de terreno,
             para decidir a tiempo.
           </Aparecer>
@@ -212,7 +209,7 @@ const PROCESO = [
   {
     n: '02', proceso: 'Ejecutar', metodo: 'Terreno por WhatsApp',
     texto: 'Fotos, audios y guías de despacho llegan por WhatsApp y quedan en el elemento y el piso que corresponde. Terreno no instala nada ni llena planillas.',
-    dato: 'Guías de hormigón leídas automáticamente',
+    dato: 'Guías de hormigón leídas desde la foto, con confirmación en el chat',
   },
   {
     n: '03', proceso: 'Controlar', metodo: 'Valor ganado',
@@ -220,8 +217,8 @@ const PROCESO = [
     dato: 'Facturas y órdenes de compra desde iConstruye',
   },
   {
-    n: '04', proceso: 'Mejorar', metodo: 'Last Planner System',
-    texto: 'Compromisos con responsable y fecha, restricciones liberadas antes de que frenen la obra, PPC y causas de no cumplimiento en la reunión semanal.',
+    n: '04', proceso: 'Mejorar', metodo: 'Last Planner',
+    texto: 'Compromisos con responsable y fecha, restricciones liberadas antes de que frenen la obra, y el porcentaje de compromisos cumplidos (PPC) con sus causas en la reunión semanal.',
     dato: 'Restricciones dictadas desde el chat',
   },
 ];
@@ -267,7 +264,7 @@ function EnObra() {
         <Aparecer className="lg:col-span-4">
           <p className="text-sm font-semibold text-tinta-3">En obra hoy</p>
           <img src="/logo-inspira.png" alt="Constructora Inspira" width={900} height={212} className="mt-3 h-8 w-auto" />
-          <p className="mt-3 text-[15px] text-tinta-3">Obra Panorámica, cargada completa en Syncroniza.</p>
+          <p className="mt-3 text-[15px] text-tinta-3">Obra Panorámica, en uso diario en Syncroniza.</p>
         </Aparecer>
         <dl className="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:col-span-8">
           {PANORAMICA.map((d, i) => (
@@ -352,7 +349,7 @@ function ControlDeObra() {
           puntos={[
             'Curva S, SPI, CPI y atraso en días, calculados desde el programa de la obra.',
             'Presupuesto, gastado y resultado proyectado por centro de costo, con facturas y órdenes de compra de iConstruye.',
-            'Hormigón despachado versus colocado y terminaciones por unidad.',
+            'Hormigón despachado versus registrado, y terminaciones por unidad.',
           ]}
           tomas={[
             { nombre: 'Curva S', video: '/co/curva-s.mp4', poster: '/co/curva-s.webp', direccion: 'syncronizaco.cl · Curva S' },
@@ -370,7 +367,7 @@ function ControlDeObra() {
           bajada="Fotografías, audios y guías de despacho llegan por WhatsApp y alimentan el avance real, sin instalar nada en terreno."
           puntos={[
             'Fotografías clasificadas por elemento y ubicación.',
-            'Audios transcritos y guías de hormigón leídas automáticamente.',
+            'Audios transcritos y guías de hormigón leídas desde la foto, con confirmación en el chat.',
             'Restricciones registradas desde el chat, directo al Last Planner.',
           ]}
           medio={<Terreno />}
@@ -386,7 +383,7 @@ function ControlDeObra() {
 const ROLES = [
   { rol: 'Gerencia', icono: Gauge, texto: 'SPI, CPI y resultado proyectado de cada obra, con el informe semanal en el celular. Sin esperar el cierre de mes.' },
   { rol: 'Administración de obra', icono: FileText, texto: 'Presupuesto por centro de costo, órdenes de compra, estados de pago con retención y las facturas de iConstruye.' },
-  { rol: 'Oficina técnica', icono: Layers, texto: 'Programa de MS Project y modelo 4D vinculados, look ahead y restricciones antes de que frenen la obra.' },
+  { rol: 'Oficina técnica', icono: Layers, texto: 'Programa de MS Project vinculado al modelo 4D, lookahead de las próximas semanas y restricciones liberadas antes de que frenen la obra.' },
   { rol: 'Terreno', icono: Smartphone, texto: 'Reporta por WhatsApp: avance, fotos, guías y restricciones. Los compromisos de la semana le llegan al mismo chat.' },
   { rol: 'Calidad', icono: ClipboardCheck, texto: 'Protocolos con checklist y firma. La recepción al 100 % de cada terminación la da Calidad, no quien la ejecuta.' },
 ];
@@ -472,7 +469,7 @@ function Implementacion() {
             instala nada: sigue usando WhatsApp.
           </Encabezado>
           <Aparecer as="ul" retraso={160} className="mt-8 space-y-3">
-            {['Piloto acotado a una obra.', 'Implementación por módulo.', 'Desarrollado en Chile, sobre Last Planner System y MS Project.'].map((t) => (
+            {['Piloto acotado a una obra.', 'Implementación por módulo.'].map((t) => (
               <li key={t} className="flex gap-3 text-[15px] text-tinta-2">
                 <Check size={18} className="mt-[2px] shrink-0 text-marca" aria-hidden="true" />{t}
               </li>
@@ -497,7 +494,7 @@ function Implementacion() {
 
 const PREGUNTAS = [
   ['¿Cómo se calcula el valor ganado?', 'Con el avance que reporta terreno en cada corte semanal, anclado a su fecha. El valor ganado no copia la forma del programa: si la obra se atrasa, la curva lo muestra en la semana en que pasa.'],
-  ['¿Maneja estados de pago?', 'Sí. Órdenes de compra con su imputación a centros de costo y estados de pago con anticipo, retención y folio, cruzados con las facturas de iConstruye.'],
+  ['¿Maneja estados de pago?', 'Sí. Órdenes de compra imputadas a sus centros de costo y estados de pago de subcontratos con retención y folio, junto a las facturas de iConstruye.'],
   ['¿Hay que remodelar o reprogramar la obra?', 'No. Se usan el modelo IFC exportado desde Revit y el programa de MS Project que la oficina técnica ya tiene vigentes.'],
   ['¿El equipo de terreno tiene que instalar algo?', 'No. Reporta por WhatsApp, como ya lo hace: fotografías, audios y guías de despacho. La plataforma ordena esa información.'],
   ['¿Se integra con iConstruye?', 'Sí. Las facturas y órdenes de compra de iConstruye alimentan el control de costos por centro de costo, sin digitar.'],

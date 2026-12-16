@@ -20,8 +20,8 @@ export function MapaSuite() {
   return (
     <section id="producto" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-28">
       <Encabezado centrado sobretitulo="La plataforma" titulo="Una obra, una sola fuente de verdad.">
-        Programa, modelo, costos y terreno en la misma base de datos. Lo que pasa en la obra se refleja
-        en el valor ganado el mismo día, sin consolidar planillas.
+        Programa, modelo, costos y terreno en una sola base. Lo que se reporta en terreno llega al 4D,
+        a los costos y al valor ganado de cada corte semanal, sin consolidar planillas.
       </Encabezado>
       <ul className="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {SERVICIOS.map(({ id, nombre, texto, icono: Icono, color }, i) => (

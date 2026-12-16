@@ -133,14 +133,14 @@ export default function Contacto() {
                 rows={3}
                 value={form.mensaje}
                 onChange={campo('mensaje')}
-                placeholder="Ej.: el hormigón despachado versus colocado por semana."
+                placeholder="Ej.: el hormigón despachado versus registrado por semana."
                 className="mt-1.5 w-full resize-none rounded-lg border border-linea bg-white px-3.5 py-2.5 text-[15px] text-tinta outline-none transition-colors placeholder:text-tinta-4 focus:border-marca focus:ring-2 focus:ring-marca/15"
               />
             </div>
             {estado === 'enviado' ? (
               <div role="status" className="mt-6 flex items-start gap-3 rounded-lg bg-[#ECFDF3] px-4 py-3.5 text-[15px] text-[#05603A]">
                 <Check size={20} className="mt-[1px] shrink-0" aria-hidden="true" />
-                <span>Recibimos su solicitud. Lo contactamos dentro del día hábil para coordinar la demostración.</span>
+                <span>Recibimos su solicitud. Lo contactaremos a la brevedad para coordinar la demostración.</span>
               </div>
             ) : (
               <button type="submit" disabled={estado === 'enviando'} className="btn-primario mt-6 w-full disabled:opacity-60">
