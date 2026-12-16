@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { ArrowRight, Box, Bot, CalendarCheck, LineChart, MessageCircle, Rotate3d } from 'lucide-react';
-import { Aparecer, FondoVideo, Encabezado } from './piezas.jsx';
+import { Aparecer, Encabezado } from './piezas.jsx';
 import ObrasEn3D from './ObrasEn3D.jsx';
 import { ModoRecorrido } from './RecorridoInformes.jsx';
 
@@ -78,28 +78,12 @@ function Banda({ color, fondo, children }) {
 
 const color = (id) => SERVICIOS.find((s) => s.id === id).color;
 
-// 16-dic-2026 (Pedro): sale la demo de Last Planner («Lean en serio») y en su
-// lugar va una obra en video: Mirador de Tobalaba.
-function ObraMirador() {
-  return (
-    <section id="obras" aria-labelledby="mirador-titulo" className="relative flex min-h-[78svh] items-end overflow-hidden bg-[#0B1220] text-white">
-      <FondoVideo src="/4d/heroe-mirador.mp4" srcMovil="/4d/heroe-mirador-movil.mp4" poster="/4d/heroe-mirador-inicio.webp" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-[#0B1220]/30 to-transparent" />
-      <div className="relative mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20">
-        <p className="text-sm font-semibold uppercase tracking-[0.08em] text-white/70">Obras en Syncroniza</p>
-        <h2 id="mirador-titulo" className="mt-3 text-3xl font-semibold tracking-tight sm:text-5xl">Mirador de Tobalaba</h2>
-      </div>
-    </section>
-  );
-}
-
 export function Bandas() {
   return (
     <>
       <Banda color={color('herramientas')} fondo="#0E1117">
         <Herramientas4D />
       </Banda>
-      <ObraMirador />
       <ObrasEn3D />
       <ModoRecorrido />
       <Banda color={color('agente')} fondo="#0A1222">
