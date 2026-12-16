@@ -198,7 +198,7 @@ function ControlDeObra() {
           id="plataforma"
           sobretitulo="Valor ganado"
           titulo="Control de costo y plazo con valor ganado."
-          bajada="El valor ganado se construye con el avance que reporta terreno en cada corte semanal, no con porcentajes a ojo. Valor planificado, valor ganado y costo real sobre el mismo eje: el desvío aparece semanas antes del cierre."
+          bajada="El valor ganado se calcula con el avance reportado desde terreno en cada corte semanal, no con estimaciones. Valor planificado, valor ganado y costo real sobre un mismo eje permiten detectar desviaciones semanas antes del cierre."
           puntos={[
             'Curva S, SPI, CPI y atraso en días, calculados desde el programa de la obra.',
             'Presupuesto, gastado y resultado proyectado por centro de costo, con facturas y órdenes de compra de iConstruye.',
@@ -216,12 +216,12 @@ function ControlDeObra() {
           id="terreno"
           invertido
           sobretitulo="Terreno digital"
-          titulo="Sin planillas ni papeles: el terreno reporta por WhatsApp."
+          titulo="Reporte de terreno por WhatsApp."
           bajada="Fotografías, audios y guías de despacho llegan por WhatsApp y alimentan el avance real, sin instalar nada en terreno."
           puntos={[
             'Fotografías clasificadas por elemento y ubicación.',
             'Audios transcritos y guías de hormigón leídas desde la foto, con confirmación en el chat.',
-            'Restricciones registradas desde el chat, directo al Last Planner.',
+            'Restricciones registradas desde el chat, directamente en el Last Planner.',
           ]}
           medio={<Terreno />}
         />
@@ -234,14 +234,14 @@ const PREGUNTAS = [
   ['¿Hay que remodelar o reprogramar la obra?', 'No. Se usan el modelo IFC exportado desde Revit y el programa de MS Project que la oficina técnica ya tiene vigentes.'],
   ['¿El equipo de terreno tiene que instalar algo?', 'No. Reporta por WhatsApp, como ya lo hace: fotografías, audios y guías de despacho. La plataforma ordena esa información.'],
   ['¿Se integra con iConstruye?', 'Sí. Las facturas y órdenes de compra de iConstruye alimentan el control de costos por centro de costo, sin digitar.'],
-  ['¿Se puede partir con un solo módulo?', 'Sí. La implementación es por módulo (por ejemplo, Last Planner o control de hormigón) y el piloto se acota a una obra.'],
+  ['¿Se puede comenzar con un solo módulo?', 'Sí. La implementación es por módulo (por ejemplo, Last Planner o control de hormigón) y el piloto se acota a una obra.'],
 ];
 
 function Preguntas() {
   return (
     <section id="preguntas" className="border-t border-linea bg-niebla">
       <div className="mx-auto max-w-3xl px-5 py-24 sm:px-8 sm:py-28">
-        <Encabezado centrado sobretitulo="Preguntas frecuentes" titulo="Antes de partir." />
+        <Encabezado centrado sobretitulo="Preguntas frecuentes" titulo="Preguntas sobre la implementación." />
         <div className="mt-12 divide-y divide-linea rounded-xl border border-linea bg-white">
           {PREGUNTAS.map(([p, r]) => (
             <details key={p} className="group px-6 py-5">

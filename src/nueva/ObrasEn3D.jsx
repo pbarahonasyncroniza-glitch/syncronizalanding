@@ -20,7 +20,7 @@ export default function ObrasEn3D() {
   return (
     <section id="obras-3d" aria-labelledby="obras-3d-titulo" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28">
       <p className="sobretitulo">Obras en Syncroniza</p>
-      <h2 id="obras-3d-titulo" className="titulo-seccion mt-3">Nuestras obras en 3D</h2>
+      <h2 id="obras-3d-titulo" className="titulo-seccion mt-3">Nuestras obras en 3D.</h2>
       <div role="tablist" aria-label="Obras" className="mt-8 flex flex-wrap gap-2">
         {OBRAS.map((o) => (
           <button key={o.id} role="tab" type="button" aria-selected={o.id === activa} onClick={() => setActiva(o.id)}

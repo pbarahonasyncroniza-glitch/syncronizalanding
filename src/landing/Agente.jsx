@@ -23,8 +23,8 @@ const CAPACIDADES = [
   },
   {
     id: 'recorrido',
-    titulo: 'Lleva al punto exacto',
-    texto: 'Se arrastra a la planta del piso y entra a la foto 360 de ese lugar.',
+    titulo: 'Abre la fotografía 360° de cada piso',
+    texto: 'Desde la planta del piso se accede a la fotografía 360° de ese lugar.',
     actuar: (a) => a.actuar('tablet', 'recorrido'),
   },
   {
@@ -74,11 +74,10 @@ export default function Agente() {
         <div className="max-w-3xl">
           <Revelar as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-iso-sky">El agente Syncroniza</Revelar>
           <Revelar as="h2" retraso={80} className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-            Un integrante más del equipo de obra.
+            Agente de consulta sobre los datos de la obra.
           </Revelar>
           <Revelar as="p" retraso={140} className="mt-5 max-w-2xl text-lg leading-relaxed text-white/60">
-            Conoce el programa, el avance y los costos de su obra. Responde por WhatsApp, presenta el modelo 4D y
-            lleva a cualquiera al punto exacto de la obra.
+            Consulta el programa, el avance y los costos de su obra. Responde por WhatsApp, presenta el modelo 4D y abre la fotografía 360° de cualquier punto de la obra.
           </Revelar>
         </div>
 

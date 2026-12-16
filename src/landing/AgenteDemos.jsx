@@ -26,17 +26,17 @@ const RESPUESTAS = [
   {
     pregunta: '¿Cómo va el avance de la obra?', pantalla: 'curva',
     claves: ['avance', 'atras', 'curva', 'spi', 'plazo', 'va la obra', 'como vamos'],
-    respuesta: `Al corte del ${corte} vamos en *${pts(EVM.realCorte)} %* contra ${pts(EVM.planCorte)} % programado: ${pts(brecha)} puntos abajo, unas *${num(semanasAtraso, 1)} semanas de atraso* (SPI ${num(EVM.spi, 2)}).\n\nLa principal desviación está en la obra gruesa de la torre, desplazada por las lluvias de invierno.`,
+    respuesta: `Al corte del ${corte}, el avance real es *${pts(EVM.realCorte)} %* frente a ${pts(EVM.planCorte)} % programado: ${pts(brecha)} puntos de diferencia, unas *${num(semanasAtraso, 1)} semanas de atraso* (SPI ${num(EVM.spi, 2)}).\n\nLa principal desviación está en la obra gruesa de la torre, desplazada por las lluvias de invierno.`,
   },
   {
-    pregunta: '¿Qué familia de costos está más complicada?', pantalla: 'costos',
+    pregunta: '¿Qué familia de costos presenta mayor desviación?', pantalla: 'costos',
     claves: ['costo', 'familia', 'gasto', 'presupuesto', 'plata', 'cpi', 'complicad'],
-    respuesta: `*${peorFamilia.nombre}*: lleva ${pts(peorFamilia.uso)} % de su presupuesto gastado con ${pts(EVM.realCorte)} % de avance de la obra. El gasto avanza más rápido que la obra.\n\nEl CPI de la obra está en ${num(EVM.cpi, 2)}.`,
+    respuesta: `*${peorFamilia.nombre}*: registra ${pts(peorFamilia.uso)} % de su presupuesto gastado con ${pts(EVM.realCorte)} % de avance de la obra: el gasto supera al avance.\n\nEl CPI de la obra está en ${num(EVM.cpi, 2)}.`,
   },
   {
-    pregunta: '¿Cuánto le hemos facturado a Hormigones Andes?', pantalla: 'costos',
+    pregunta: '¿Cuánto ha facturado Hormigones Andes a la obra?', pantalla: 'costos',
     claves: ['factur', 'pag', 'proveedor', 'hormigones andes', 'iconstruye'],
-    respuesta: 'A *Hormigones Andes* van 38 facturas por *$412.684.300* neto. Pagadas 31; por pagar *$58.920.000*, la más antigua de hace 34 días.\n\nEl detalle por factura está en Costos → Maestro de proveedores.',
+    respuesta: '*Hormigones Andes* registra 38 facturas por *$412.684.300* neto: 31 pagadas y *$58.920.000* por pagar; la más antigua tiene 34 días.\n\nEl detalle por factura está en Costos → Maestro de proveedores.',
   },
   {
     pregunta: '¿Cuántos m³ necesito para el lunes?', pantalla: '4d',

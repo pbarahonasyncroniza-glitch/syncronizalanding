@@ -11,10 +11,9 @@ export function ModoRecorrido() {
       <div className="grid items-center gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Aparecer as="p" className="sobretitulo">Modo recorrido</Aparecer>
-          <Aparecer as="h2" id="recorrido-titulo" retraso={60} className="titulo-seccion mt-3">Del modelo al 360 de cada departamento.</Aparecer>
+          <Aparecer as="h2" id="recorrido-titulo" retraso={60} className="titulo-seccion mt-3">Recorrido 360° desde el modelo.</Aparecer>
           <Aparecer as="p" retraso={120} className="bajada mt-5">
-            Se elige el edificio o la casa en el modelo, después el piso, y se entra al 360 de ese lugar.
-            Semana a semana, en el mismo punto.
+            En el modelo se selecciona el edificio o la casa y luego el piso, y se accede a la fotografía 360° de ese lugar, registrada semana a semana en el mismo punto.
           </Aparecer>
         </div>
         <Aparecer retraso={120} className="lg:col-span-8">
@@ -27,9 +26,9 @@ export function ModoRecorrido() {
 
 const PAGINAS = [
   { src: '/informes/lp-1.webp', nombre: 'Tablero de la semana' },
-  { src: '/informes/lp-2.webp', nombre: 'Qué se hace esta semana' },
-  { src: '/informes/lp-3.webp', nombre: 'Dónde, día por día' },
-  { src: '/informes/lp-4.webp', nombre: 'Cada actividad con su foto' },
+  { src: '/informes/lp-2.webp', nombre: 'Actividades de la semana' },
+  { src: '/informes/lp-3.webp', nombre: 'Ubicación por día' },
+  { src: '/informes/lp-4.webp', nombre: 'Registro fotográfico por actividad' },
 ];
 
 const OTROS = [

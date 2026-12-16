@@ -82,7 +82,7 @@ export default function Contacto() {
         <div className="lg:col-span-5">
           <Aparecer as="p" className="text-sm font-semibold uppercase tracking-[0.08em] text-[#8FB4F0]">Demostración</Aparecer>
           <Aparecer as="h2" retraso={60} className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-[2.6rem] sm:leading-[1.15]">
-            Digitalicemos su próxima obra.
+            Solicite una demostración.
           </Aparecer>
           <Aparecer as="p" retraso={120} className="mt-5 text-lg leading-relaxed text-[#B8C1D1]">
             Una sesión de 30 minutos con una obra real en pantalla: avance, costos, Last Planner y
@@ -96,7 +96,7 @@ export default function Contacto() {
             ))}
           </Aparecer>
           <Aparecer retraso={240} className="mt-10 border-t border-white/10 pt-8">
-            <p className="text-sm font-medium text-[#8FB4F0]">O escríbanos directo</p>
+            <p className="text-sm font-medium text-[#8FB4F0]">O escríbanos directamente:</p>
             <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noopener noreferrer" className="mt-3 flex items-center gap-3 text-2xl font-semibold tracking-tight text-white hover:text-[#D5DBE5]">
               <Phone size={22} className="text-[#8FB4F0]" aria-hidden="true" />+56 9 7511 4550
             </a>

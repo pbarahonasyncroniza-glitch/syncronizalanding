@@ -10,22 +10,22 @@ import VideoBucle from './VideoBucle.jsx';
 const HERRAMIENTAS = [
   {
     id: 'hormigon-4d', video: 'hormigon', pestaña: 'Curva S de hormigón',
-    titulo: 'Cuánto hormigón se programó y cuánto llegó.',
-    texto: 'Los m³ del modelo para cada semana frente a las guías de despacho validadas, por ciclo y por día. Las diferencias se ven en la semana, no a fin de mes.',
+    titulo: 'Hormigón programado versus despachado.',
+    texto: 'Los m³ del modelo para cada semana frente a las guías de despacho validadas, por ciclo y por día. Las diferencias se detectan cada semana.',
   },
   {
     id: 'last-planner-4d', video: 'last-planner', pestaña: 'Last Planner',
-    titulo: 'La semana se arma sobre el modelo.',
-    texto: 'Cada frente se pinta por día y el 4D calcula al instante el hormigón, el moldaje y el fierro. Con eso se pide el hormigón y se llega preparado a la reunión semanal.',
+    titulo: 'Planificación semanal sobre el modelo.',
+    texto: 'Cada frente se asigna por día y el 4D calcula de inmediato el hormigón, el moldaje y el fierro. Con esa información se solicita el hormigón y se prepara la reunión semanal.',
   },
   {
     id: 'observaciones-4d', video: 'observaciones', pestaña: 'Observaciones',
-    titulo: 'Un problema en terreno, marcado donde ocurre.',
+    titulo: 'Observaciones de terreno sobre el modelo.',
     texto: 'La observación queda en el elemento del modelo, con foto y responsable, y con un clic pasa a ser una restricción del Last Planner.',
   },
   {
     id: 'cubicacion-4d', video: 'cubicacion', pestaña: 'Cubicación',
-    titulo: 'Cubicar es seleccionar.',
+    titulo: 'Cubicación por selección en el modelo.',
     texto: 'Se marca un área del modelo y aparecen el hormigón, el moldaje y el fierro, separados por tipo de elemento.',
   },
 ];
@@ -38,11 +38,10 @@ export default function Herramientas4D() {
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-12 sm:py-28">
         <Revelar as="p" className="text-[13px] font-semibold uppercase tracking-[0.14em] text-iso-sky">Syncroniza 4D</Revelar>
         <Revelar as="h2" retraso={80} className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-          El 4D que se usa en la reunión semanal.
+          Modelo 4D para la planificación semanal.
         </Revelar>
         <Revelar as="p" retraso={140} className="mt-5 max-w-2xl text-lg leading-relaxed text-white/60">
-          No es una maqueta para la presentación: con él se planifica la semana, se cubica y se
-          controla el hormigón. Las grabaciones son de una obra en ejecución.
+          Con el modelo 4D se planifica la semana, se cubica y se controla el hormigón. Las grabaciones corresponden a una obra en ejecución.
         </Revelar>
 
         <div role="tablist" aria-label="Herramientas del 4D" className="sin-barra -mx-5 mt-10 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0">
