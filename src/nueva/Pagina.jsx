@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight, Check, ChevronDown, ClipboardCheck, FileText, Gauge,
-  FolderOpen, Layers, Mail, PlayCircle, Smartphone,
+  FolderOpen, Layers, Mail, Phone, PlayCircle, Smartphone,
 } from 'lucide-react';
 import { Aparecer, Encabezado, FondoVideo, Marco, Video, IR_A_CONTACTO } from './piezas.jsx';
 import Terreno from './Terreno.jsx';
@@ -65,55 +65,32 @@ function Nav() {
 // el cierre de faena que cruzaba la calle, luz de tarde y la cámara meciéndose
 // en bucle con la obra corrida a la derecha para que el texto no la tape.
 function Heroe() {
-  // Dos videos (14-dic, Matías: «es como solo imagen, no va creciendo la obra»):
-  // la obra que se levanta corre una vez y desemboca en el bucle del edificio
-  // terminado. El último cuadro de la primera es el paso anterior al primero del
-  // bucle; el bucle espera debajo, ya cargado, y la primera se apaga recién
-  // cuando él está corriendo, así el cambio no se ve.
-  const obra = useRef(null);
-  const bucle = useRef(null);
-  const [enBucle, setEnBucle] = useState(false);
+  // 16-dic-2026 (Pedro): el héroe es el «Recorrido 1» grabado en el 4D: la obra
+  // se levanta del terreno a la entrega, con la Curva S y el hormigón al pie.
+  // Un solo video en bucle; con movimiento reducido queda el primer cuadro.
+  const video = useRef(null);
   useEffect(() => {
-    const o = obra.current, b = bucle.current;
-    if (!o || !b) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      o.removeAttribute('autoplay'); o.pause(); setEnBucle(true);
-      return;
+    const v = video.current;
+    if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.removeAttribute('autoplay');
+      v.pause();
     }
-    const alTerminar = () => {
-      b.currentTime = 0;
-      b.play().then(() => setEnBucle(true)).catch(() => setEnBucle(true));
-    };
-    o.addEventListener('ended', alTerminar);
-    return () => o.removeEventListener('ended', alTerminar);
   }, []);
   return (
     <section id="inicio" className="relative flex min-h-[100svh] items-end overflow-hidden bg-[#0B1220] text-white md:items-center">
       <video
-        ref={bucle}
+        ref={video}
+        autoPlay
         muted
         loop
         playsInline
         preload="auto"
-        poster="/4d/heroe-mirador-inicio.webp"
+        poster="/4d/heroe-recorrido-inicio.webp"
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover"
       >
-        <source media="(max-width: 767px)" src="/4d/heroe-mirador-movil.mp4" type="video/mp4" />
-        <source src="/4d/heroe-mirador.mp4" type="video/mp4" />
-      </video>
-      <video
-        ref={obra}
-        autoPlay
-        muted
-        playsInline
-        preload="auto"
-        poster="/4d/heroe-mirador-obra-inicio.webp"
-        aria-hidden="true"
-        className={`absolute inset-0 h-full w-full object-cover ${enBucle ? 'invisible' : ''}`}
-      >
-        <source media="(max-width: 767px)" src="/4d/heroe-mirador-obra-movil.mp4" type="video/mp4" />
-        <source src="/4d/heroe-mirador-obra.mp4" type="video/mp4" />
+        <source media="(max-width: 767px)" src="/4d/heroe-recorrido-movil.mp4" type="video/mp4" />
+        <source src="/4d/heroe-recorrido.mp4" type="video/mp4" />
       </video>
       {/* Velos: el texto se apoya en la izquierda; la obra, a la derecha, queda limpia. */}
       <div aria-hidden="true" className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(6,10,20,0.9)_0%,rgba(6,10,20,0.78)_30%,rgba(6,10,20,0.35)_50%,rgba(6,10,20,0)_66%)] md:block" />
@@ -146,11 +123,6 @@ function Heroe() {
         </div>
       </div>
 
-      {/* Pie de foto: lo que se ve es el modelo real de una obra, no una ilustración. */}
-      <p className="absolute bottom-6 right-5 hidden items-center gap-2 text-[13px] text-white/70 sm:right-8 md:flex">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" aria-hidden="true" />
-        Obra Mirador de Tobalaba · modelo 4D en Syncroniza
-      </p>
     </section>
   );
 }
@@ -568,6 +540,7 @@ function Pie() {
           <a className="hover:text-tinta" href="/tutoriales">Tutoriales</a>
           <a className="hover:text-tinta" href="#syncroniza-360">Recorrido 360°</a>
           <a className="inline-flex items-center gap-1.5 hover:text-tinta" href="mailto:contacto@syncroniza.cl"><Mail size={15} aria-hidden="true" />contacto@syncroniza.cl</a>
+          <a className="inline-flex items-center gap-1.5 hover:text-tinta" href="tel:+56975114550"><Phone size={15} aria-hidden="true" />+56 9 7511 4550</a>
         </nav>
         <p className="sm:ml-auto">Santiago, Chile · © 2026 Syncroniza</p>
       </div>
